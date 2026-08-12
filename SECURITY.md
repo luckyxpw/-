@@ -4,7 +4,7 @@
 
 Security fixes are applied to the latest release. Users should reproduce an issue against the latest tagged version before reporting it. Older releases may receive a fix only when the issue affects the update path itself.
 
-Version 1.0.0 is published as an annotated Git tag in <https://github.com/luckyxpw/-.git>. Tagged releases publish `hbg-life-simulation-<tag>.zip`, `hbg-life-simulation-<tag>.tar.gz`, and `SHA256SUMS.txt`. The checksum file covers those two named assets, not GitHub's automatic “Source code” downloads. Verify the named asset before running its installer. The installer does not download or verify release archives for you.
+Version 1.0.0 is published as an annotated Git tag in <https://github.com/luckyxpw/life-script>. Tagged releases publish `hbg-life-simulation-<tag>.zip`, `hbg-life-simulation-<tag>.tar.gz`, and `SHA256SUMS.txt`. The checksum file covers those two named assets, not GitHub's automatic “Source code” downloads. Verify the named asset before running its installer. The installer does not download or verify release archives for you.
 
 ## Reporting a vulnerability
 

@@ -1,8 +1,8 @@
-# HBG Life Simulation
+# life-script
 
 [简体中文详细说明](README.zh-CN.md)
 
-HBG Life Simulation is an installable Agent Skill for producing Chinese "life simulation" narrative videos with HyperFrames. It preserves the source story, requires approval of the complete final script, locks a consistent comic character, aligns captions and storyboards to continuous narration, and verifies the encoded MP4.
+life-script is an installable Agent Skill for producing Chinese "life simulation" narrative videos with HyperFrames. It preserves the source story, requires approval of the complete final script, locks a consistent comic character, aligns captions and storyboards to continuous narration, and verifies the encoded MP4.
 
 This is an independent, unofficial workflow package. It does not include third-party logos, creator media, sample stories, music, model weights, or HyperFrames binaries.
 
@@ -13,8 +13,8 @@ The installer runs a read-only doctor first. It reuses compatible tools already 
 Clone a versioned tag so the installer source cannot change between review and execution:
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/-.git hbg-life-simulation
-cd hbg-life-simulation
+git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/life-script.git life-script
+cd life-script
 ```
 
 ```bash

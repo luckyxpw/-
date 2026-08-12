@@ -9,8 +9,8 @@
 先检出不可变版本标签，避免在审阅和执行之间拉取到变化的安装器：
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/-.git hbg-life-simulation
-cd hbg-life-simulation
+git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/life-script.git life-script
+cd life-script
 ```
 
 `doctor` 是只读命令：不创建或修改文件、不安装依赖、不运行遥测，也不发起网络版本更新检查。默认的人类可读输出和 JSON 输出都会脱敏，只报告依赖状态、版本和非敏感来源类别，不打印用户主目录、私有环境变量、凭据或完整本机路径。建议先执行：
@@ -100,8 +100,8 @@ $env:NPM_CONFIG_CACHE = 'E:\HBG\cache\npm'
 安装器安装的是**当前本地仓库检出版本**，没有 `--version` 或 `--tag` 参数，也不会自行下载本仓库的 GitHub Release。正式使用时应先检出一个不可变的发布标签，再从该目录运行 installer：
 
 ```bash
-git clone --branch <release-tag> --depth 1 https://github.com/luckyxpw/-.git hbg-life-simulation
-cd hbg-life-simulation
+git clone --branch <release-tag> --depth 1 https://github.com/luckyxpw/life-script.git life-script
+cd life-script
 ./install.sh --dry-run
 ./install.sh --yes
 ```

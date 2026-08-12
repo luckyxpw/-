@@ -1,6 +1,6 @@
-# HBG 人生副本视频 Skill
+# 人生副本视频 Skill   即可。
 
-HBG Life Simulation 是一个可安装的 Agent Skill，用于把中文人物故事制作成统一漫画 IP 的旁白短片或长片。它将剧本确认、人物一致性、真实语音时间轴、密集分镜、HyperFrames 动效和最终 MP4 质检组织成一套可重复执行的流程。
+life-script 是一个可安装的 Agent Skill，用于把中文人物故事制作成统一漫画 IP 的旁白短片或长片。它将剧本确认、人物一致性、真实语音时间轴、密集分镜、HyperFrames 动效和最终 MP4 质检组织成一套可重复执行的流程。
 
 这是独立维护的非官方工作流包，不包含第三方 Logo、创作者原始素材、示例人物故事、音乐、模型权重或 HyperFrames 二进制文件。
 
@@ -13,7 +13,7 @@ HBG Life Simulation 是一个可安装的 Agent Skill，用于把中文人物故
 - 用 SHA-256 把批准记录绑定到当前 `SCRIPT.md`；改一个字也会失效。
 - 先确认主角锚点，再批量生成场景，降低换脸和服装漂移。
 - 通过连续 Edge TTS 与 VTT 对齐字幕、章节和分镜，而不是平均分配画面。
-- 使用 HBG 快闪开头、交替 zoom/pan、固定 BGM 和 HyperFrames Studio 预览。
+- 使用 life-script 快闪开头、交替 zoom/pan、固定 BGM 和 HyperFrames Studio 预览。
 - 在最终渲染前等待用户回复“预览通过”，渲染后检查编码、音轨、黑帧、静音、响度和关键画面。
 
 ## 安装原则
@@ -27,8 +27,8 @@ HBG Life Simulation 是一个可安装的 Agent Skill，用于把中文人物故
 也可以把下面整段话发给支持 `SKILL.md` 的 Agent：
 
 ```text
-请从 https://github.com/luckyxpw/-.git 安装 hbg-life-simulation，并把仓库克隆到
-hbg-life-simulation 目录。
+请从 https://github.com/luckyxpw/life-script.git 安装 hbg-life-simulation，并把仓库克隆到
+life-script 目录。
 先运行仓库提供的只读 doctor，列出已兼容可复用、缺少的必需依赖、
 不兼容依赖和可选依赖，不要直接安装。兼容的 HyperFrames、Node、Python、
 FFmpeg 和 edge-tts 必须复用；Docker、Whisper、Kokoro TTS 和 MusicGen 默认跳过。
@@ -41,8 +41,8 @@ Windows 上优先把本项目管理的运行环境、缓存、临时文件和渲
 ### Windows PowerShell
 
 ```powershell
-git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/-.git hbg-life-simulation
-Set-Location hbg-life-simulation
+git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/life-script.git life-script
+Set-Location life-script
 .\doctor.ps1
 .\install.ps1 -DryRun
 .\install.ps1 -Yes
@@ -51,8 +51,8 @@ Set-Location hbg-life-simulation
 ### macOS / Linux / Git Bash
 
 ```bash
-git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/-.git hbg-life-simulation
-cd hbg-life-simulation
+git clone --branch v1.0.0 --depth 1 https://github.com/luckyxpw/life-script.git life-script
+cd life-script
 ./doctor.sh
 ./install.sh --dry-run
 ./install.sh --yes

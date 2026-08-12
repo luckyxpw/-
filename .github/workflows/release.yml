@@ -75,6 +75,6 @@ jobs:
             gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
           else
             gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
-              --title "HBG Life Simulation $GITHUB_REF_NAME" \
+              --title "life-script $GITHUB_REF_NAME" \
               --generate-notes
           fi

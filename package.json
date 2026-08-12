@@ -6,12 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/luckyxpw/-.git"
+    "url": "git+https://github.com/luckyxpw/life-script.git"
   },
   "bugs": {
-    "url": "https://github.com/luckyxpw/-/issues"
+    "url": "https://github.com/luckyxpw/life-script/issues"
   },
-  "homepage": "https://github.com/luckyxpw/-#readme",
+  "homepage": "https://github.com/luckyxpw/life-script#readme",
   "engines": {
     "node": ">=22"
   },

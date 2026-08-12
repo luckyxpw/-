@@ -2,7 +2,7 @@
 
 HBG Life Simulation's original code and documentation are distributed under the repository's MIT License. The following software and services are external dependencies and are not relicensed by that MIT License.
 
-Project repository: <https://github.com/luckyxpw/->
+Project repository: <https://github.com/luckyxpw/life-script>
 
 This repository is an independent, unofficial workflow package. The name describes the workflow style and does not imply endorsement by any creator or service provider. No third-party logo, source media, music, or identifiable sample story is bundled.
 

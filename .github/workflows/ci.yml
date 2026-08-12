@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-integrity:
+    name: Repository integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Validate repository, frontmatter and JSON
+        run: node scripts/ci/check-repository.mjs
+      - name: Check Bash syntax
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=( *.sh scripts/*.sh )
+          ((${#files[@]} > 0))
+          for file in "${files[@]}"; do bash -n "$file"; done
+      - name: ShellCheck
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=( *.sh scripts/*.sh )
+          shellcheck --severity=error "${files[@]}"
+      - name: Verify clean line endings
+        run: git diff --check
+
+  cross-platform:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Check JavaScript syntax
+        run: node scripts/ci/check-js-syntax.mjs
+      - name: Doctor is read-only and install dry-run is mutation-free
+        run: node scripts/ci/test-doctor-dry-run.mjs
+      - name: Script approval gate
+        run: node scripts/ci/test-approval-gate.mjs
+      - name: Project path and injection safety
+        run: node scripts/ci/test-project-security.mjs
+
+  installer-wrappers:
+    name: Installer wrappers / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Unix help and dry run
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          ./doctor.sh --json > doctor.json || test "$?" -eq 1
+          ./install.sh --dry-run --json > install-plan.json
+          ./uninstall.sh --help > uninstall-help.txt
+      - name: PowerShell help and dry run
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & ./doctor.ps1 -Json | Set-Content doctor.json
+          if ($LASTEXITCODE -notin 0, 1) { exit $LASTEXITCODE }
+          ./install.ps1 -DryRun -Json | Set-Content install-plan.json
+          ./uninstall.ps1 -Help | Set-Content uninstall-help.txt
+      - name: Validate JSON command output
+        shell: pwsh
+        run: |
+          Get-Content -Raw doctor.json | ConvertFrom-Json | Out-Null
+          Get-Content -Raw install-plan.json | ConvertFrom-Json | Out-Null
+
+  approval-regression:
+    name: Approval fail-closed regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Run approval matrix
+        run: node scripts/ci/test-approval-gate.mjs --verbose
+
+  ci-success:
+    name: CI success
+    if: always()
+    needs: [repository-integrity, cross-platform, installer-wrappers, approval-regression]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all jobs
+        env:
+          REPOSITORY_INTEGRITY: ${{ needs.repository-integrity.result }}
+          CROSS_PLATFORM: ${{ needs.cross-platform.result }}
+          INSTALLER_WRAPPERS: ${{ needs.installer-wrappers.result }}
+          APPROVAL_REGRESSION: ${{ needs.approval-regression.result }}
+        run: |
+          test "$REPOSITORY_INTEGRITY" = success
+          test "$CROSS_PLATFORM" = success
+          test "$INSTALLER_WRAPPERS" = success
+          test "$APPROVAL_REGRESSION" = success

@@ -1,0 +1,30 @@
+{
+  "name": "hbg-life-simulation-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Validation and CI commands for the HBG Life Simulation Agent Skill",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luckyxpw/-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/luckyxpw/-/issues"
+  },
+  "homepage": "https://github.com/luckyxpw/-#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:js": "node scripts/ci/check-js-syntax.mjs",
+    "check:repo": "node scripts/ci/check-repository.mjs",
+    "check:syntax": "npm run check:js && npm run check:repo",
+    "doctor": "node scripts/doctor.mjs",
+    "doctor:json": "node scripts/doctor.mjs --json",
+    "test:approval": "node scripts/ci/test-approval-gate.mjs",
+    "test:doctor": "node scripts/ci/test-doctor-dry-run.mjs",
+    "test:security": "node scripts/ci/test-project-security.mjs",
+    "test:integrity": "node scripts/ci/check-repository.mjs",
+    "test": "npm run check:syntax && npm run test:security && npm run test:approval && npm run test:doctor"
+  }
+}

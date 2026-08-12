@@ -1,0 +1,78 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build release archives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify annotated semantic-version tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" = tag
+          test "$(git rev-list -n 1 "refs/tags/$GITHUB_REF_NAME")" = "$(git rev-parse HEAD)"
+          test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Run release quality gate
+        run: npm test
+
+      - name: Build deterministic source archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          prefix="hbg-life-simulation-${GITHUB_REF_NAME}/"
+          git archive --format=zip --prefix="$prefix" --output="dist/hbg-life-simulation-${GITHUB_REF_NAME}.zip" HEAD
+          git archive --format=tar --prefix="$prefix" HEAD | gzip -n > "dist/hbg-life-simulation-${GITHUB_REF_NAME}.tar.gz"
+          (
+            cd dist
+            sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          )
+
+      - name: Verify release archives and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            cd dist
+            sha256sum --check SHA256SUMS.txt
+          )
+          unzip -t "dist/hbg-life-simulation-${GITHUB_REF_NAME}.zip"
+          tar -tzf "dist/hbg-life-simulation-${GITHUB_REF_NAME}.tar.gz" >/dev/null
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets=(
+            "dist/hbg-life-simulation-$GITHUB_REF_NAME.zip"
+            "dist/hbg-life-simulation-$GITHUB_REF_NAME.tar.gz"
+            "dist/SHA256SUMS.txt"
+          )
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
+              --title "HBG Life Simulation $GITHUB_REF_NAME" \
+              --generate-notes
+          fi

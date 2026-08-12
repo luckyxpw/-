@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schemaVersion": 1,
+  "skill": {
+    "name": "hbg-life-simulation",
+    "minimumNode": "22.0.0"
+  },
+  "required": {
+    "node": {
+      "minimum": "22.0.0"
+    },
+    "hyperframes": {
+      "minimum": "0.7.90",
+      "preferred": "0.7.107",
+      "npmPackage": "hyperframes"
+    },
+    "ffmpeg": {
+      "minimum": "6.0.0",
+      "requiredEncoders": [
+        "libx264",
+        "aac"
+      ],
+      "requiredFilters": [
+        "subtitles",
+        "zoompan",
+        "amix"
+      ],
+      "portablePackages": {
+        "ffmpeg-static": "5.2.0",
+        "ffprobe-static": "3.1.0"
+      }
+    },
+    "python": {
+      "minimum": "3.10.0",
+      "preferred": "3.12"
+    },
+    "edgeTts": {
+      "minimum": "7.0.0",
+      "preferred": "7.2.8",
+      "pipPackage": "edge-tts"
+    },
+    "browser": {
+      "provider": "hyperframes",
+      "installCommand": [
+        "browser",
+        "ensure"
+      ]
+    }
+  },
+  "recommended": {
+    "cjkFontFamilies": [
+      "Microsoft YaHei",
+      "PingFang SC",
+      "Noto Sans CJK SC"
+    ]
+  },
+  "optional": {
+    "docker": {
+      "installByDefault": false,
+      "purpose": "Container rendering"
+    },
+    "whisper": {
+      "installByDefault": false,
+      "purpose": "Local transcription"
+    },
+    "kokoro": {
+      "installByDefault": false,
+      "purpose": "Local TTS fallback"
+    },
+    "musicgen": {
+      "installByDefault": false,
+      "purpose": "Local music generation"
+    }
+  }
+}
